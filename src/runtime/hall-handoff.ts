@@ -58,14 +58,14 @@ export function summarizeStructuredHandoff(
   const shortResult = shortenHandoffCopy(packet.currentResult, language === "zh" ? 54 : 120);
 
   if (language === "zh") {
-    const blockers = packet.blockers.length > 0 ? ` 卡点：${packet.blockers.join("；")}。` : "";
+    const blockers = packet.blockers.length > 0 ? ` 卡點：${packet.blockers.join("；")}。` : "";
     const requires = packet.requiresInputFrom.length > 0
-      ? ` 还需要 ${packet.requiresInputFrom.join("、")} 配合。`
+      ? ` 還需要 ${packet.requiresInputFrom.join("、")} 配合。`
       : "";
     const artifacts = packet.artifactRefs && packet.artifactRefs.length > 0
-      ? ` 先看产物：${packet.artifactRefs.map((artifact) => artifact.label).join("、")}。`
+      ? ` 先看產物：${packet.artifactRefs.map((artifact) => artifact.label).join("、")}。`
       : "";
-    return `${nextOwner} 接棒：先做“${packet.goal}”。现在手里有：${shortResult}。做到“${packet.doneWhen}”后继续往下交。${artifacts}${blockers}${requires}`;
+    return `${nextOwner} 接棒：先做“${packet.goal}”。現在手裡有：${shortResult}。做到“${packet.doneWhen}”後繼續往下交。${artifacts}${blockers}${requires}`;
   }
 
   const blockers = packet.blockers.length > 0 ? ` Blockers: ${packet.blockers.join("; ")}.` : "";
