@@ -418,7 +418,7 @@ function buildHallRuntimePrompt(input: HallRuntimeDispatchInput, repoContext: Ha
       ? "This is your first reply in this hall thread. Treat only the task, transcript, artifacts, and structured handoff shown here as canonical context. Ignore any earlier conversation, momentum, unfinished phrasing, or assumptions that are not explicitly present in this thread, and do not answer as if you are continuing a previous thread."
       : "",
     cleanThreadOpeningGuard
-      ? "Nothing has been established in this thread yet beyond the operator request. Start from a clean first answer. Do not open with continuation or agreement phrases like '对', '没错', '是的', '再', '继续', '那我', '我会再…', 'Exactly', 'Also', or 'One more tweak'."
+      ? "Nothing has been established in this thread yet beyond the operator request. Start from a clean first answer. Do not open with continuation or agreement phrases like '對', '沒錯', '是的', '再', '繼續', '那我', '我會再…', 'Exactly', 'Also', or 'One more tweak'."
       : "",
     "Do not write labels like Proposal, Decision, Suggested order, Suggested first executor, owner, or doneWhen in the visible reply.",
     responseLanguageInstruction,
@@ -472,7 +472,7 @@ function buildHallRuntimePrompt(input: HallRuntimeDispatchInput, repoContext: Ha
       "Lead with the point itself, not with scene-setting or report language.",
       "Only answer the part that still matters. Do not rewrite the whole thread.",
       "Prefer direct work-chat phrasing: decisive, easy to hand off, and natural. Avoid retrospective or report tone.",
-      'Avoid filler openings like "我先把…", "当前结果是…", "现阶段…", "我建议下一步…", "I want to clarify", or "At this stage". Start with the concrete action or result.',
+      'Avoid filler openings like "我先把…", "當前結果是…", "現階段…", "我建議下一步…", "I want to clarify", or "At this stage". Start with the concrete action or result.',
       "You are receiving a structured handoff and should continue the real work now.",
       `Handoff goal: ${input.handoff.goal}`,
       `Current result: ${input.handoff.currentResult}`,
@@ -492,9 +492,9 @@ function buildHallRuntimePrompt(input: HallRuntimeDispatchInput, repoContext: Ha
       "For repo/code-scan work, inspect the repo before replying and cite real file paths plus what each file proves.",
       buildConcreteExecutionOutputRequirement(nextExecutionItem?.task ?? input.handoff.goal, responseLanguage),
       "Prefer this shape: what changed, and @who acts next.",
-      "If it is ready for review, say it like a teammate: '现在请老板评审。' / 'Ready for review.' Do not say '推进到 review' or other system phrasing.",
+      "If it is ready for review, say it like a teammate: '現在請老板评審。' / 'Ready for review.' Do not say '推進到 review' or other system phrasing.",
       "No numbered list unless the deliverable itself is literally a list.",
-      'Good example: "这版先收住了，owner 还不够显眼。@下一位 你把最后一拍改成可执行句。" ',
+      'Good example: "這版先收住了，owner 還不够顯眼。@下一位 你把最後一拍改成可執行句。" ',
       "If there is a next owner and no blocker, explicitly @ that owner in the visible reply.",
     nextExecutionItem?.task
       ? `If you hand off, keep your visible @handoff aligned with the planned next task for ${nextParticipant?.displayName ?? "the next owner"}: ${nextExecutionItem.task}`
@@ -512,7 +512,7 @@ function buildHallRuntimePrompt(input: HallRuntimeDispatchInput, repoContext: Ha
     "Lead with the point itself, not with scene-setting or report language.",
     "Only answer the part that still matters. Do not rewrite the whole thread.",
     "Prefer direct work-chat phrasing: decisive, easy to hand off, and natural. Avoid retrospective or report tone.",
-    'Avoid filler openings like "我先把…", "当前结果是…", "现阶段…", "我建议下一步…", "I want to clarify", or "At this stage". Start with the concrete action or result.',
+    'Avoid filler openings like "我先把…", "當前結果是…", "現階段…", "我建議下一步…", "I want to clarify", or "At this stage". Start with the concrete action or result.',
     "You are the current execution owner. Do the real work now if needed, then post the full worker result needed by the hall.",
     currentExecutionItem?.task ? `Your current execution item: ${currentExecutionItem.task}` : "",
     currentExecutionItem?.handoffWhen ? `Your step is done when: ${currentExecutionItem.handoffWhen}` : "",
@@ -530,7 +530,7 @@ function buildHallRuntimePrompt(input: HallRuntimeDispatchInput, repoContext: Ha
     buildConcreteExecutionOutputRequirement(currentExecutionItem?.task, responseLanguage),
     "If your step is done and there is a next owner, make the visible reply read like a handoff between coworkers, not a status report.",
     "No numbered list unless the deliverable itself is literally a list.",
-    'Good example: "第一版脚本先锁住了，核心句是‘不是在聊天，是在推进任务’。@下一位 你只挑必须改的一点。" ',
+    'Good example: "第一版脚本先锁住了，核心句是‘不是在聊天，是在推進任務’。@下一位 你只挑必須改的一點。" ',
     "If there is a next queued owner and you are not blocked, explicitly @ that owner in the visible reply.",
     nextExecutionItem?.task
       ? `If you hand off, do not invent a different next task. Keep your visible @handoff aligned with the planned next task for ${nextParticipant?.displayName ?? "the next owner"}: ${nextExecutionItem.task}`
@@ -567,8 +567,8 @@ function buildHallRuntimeArtifactBlock(
     .join(language === "zh" ? "；" : "; ");
   if (language === "zh") {
     return source === "handoff"
-      ? `上一棒已经留下这些产物，继续做时优先沿用它们：${preview}`
-      : `当前线程已经关联这些产物，能复用就直接复用：${preview}`;
+      ? `上一棒已經留下這些產物，繼續做時優先沿用它們：${preview}`
+      : `當前線程已經關聯這些產物，能複用就直接複用：${preview}`;
   }
   return source === "handoff"
     ? `The previous owner already left these artifacts behind. Start from them if they help: ${preview}`
@@ -610,19 +610,19 @@ function resolveHallOperatorIntent(
 
 function classifyHallOperatorIntent(text: string): HallOperatorIntentType {
   const normalized = normalizeHallIntentSourceText(text);
-  if (/(开始执行|继续讨论|安排后续顺序|调整执行顺序|保存顺序|stop|停止|暂停|恢复|resume|start execution)/i.test(text)) {
+  if (/(開始執行|繼續討論|安排後續顺序|調整執行顺序|保存顺序|stop|停止|暫停|恢復|resume|start execution)/i.test(text)) {
     return "control_request";
   }
-  if (/(收一下|收个口|给个结论|拍板|定一下|做决定|作决定|第一执行者|建议第一位执行者|先给.*第一步|给.*第一步|谁先做|谁来做第一步|谁来先做|执行顺序|下一步由谁|谁负责)/i.test(text)) {
+  if (/(收一下|收个口|給个結論|拍板|定一下|做决定|作决定|第一執行者|建議第一位執行者|先給.*第一步|給.*第一步|谁先做|谁來做第一步|谁來先做|執行顺序|下一步由谁|谁負责)/i.test(text)) {
     return "planning_request";
   }
   if (looksLikeRepoInspectionRequest(normalized)) {
     return "repo_scan_request";
   }
-  if (/(must-fix|review|审核|评审|检查|挑一下|挑出|只挑|硬问题|硬缺口)/i.test(text)) {
+  if (/(must-fix|review|审核|评审|檢查|挑一下|挑出|只挑|硬問題|硬缺口)/i.test(text)) {
     return "review_request";
   }
-  if (/(给我|给一下|直接给|你给|你来|你去|请你|帮我|直接出|出一下|写一下|写一版|给一版|直接贴|贴一下|去扫|扫一下|看一下|查一下|产出|生成|整理|总结|扫描|优化|改一下|改一版|改版|再优化|减字|加图|加一些图|润色|收紧|展开|展开一下|展开一点|详细展开|详细一点|具体一点|写完整|写长一点|完整版本|scan|inspect|check|review|write|draft|produce|generate|optimize|revise|polish|tighten|expand|elaborate|flesh out|make it fuller|show me|give me|please give|please write|please scan|can you|could you|完整的?.*(开头|口播|脚本|文案|版本)|三个?.*(开头|视频开头|口播开头)|3 个.*(开头|视频开头|口播开头|hook|thumbnail))/i.test(text)) {
+  if (/(給我|給一下|直接給|你給|你來|你去|請你|幫我|直接出|出一下|寫一下|寫一版|給一版|直接贴|贴一下|去扫|扫一下|看一下|查一下|產出|生成|整理|總結|扫描|優化|改一下|改一版|改版|再優化|减字|加圖|加一些圖|润色|收紧|展開|展開一下|展開一點|詳细展開|詳细一點|具體一點|寫完整|寫長一點|完整版本|scan|inspect|check|review|write|draft|produce|generate|optimize|revise|polish|tighten|expand|elaborate|flesh out|make it fuller|show me|give me|please give|please write|please scan|can you|could you|完整的?.*(開頭|口播|脚本|文案|版本)|三个?.*(開頭|視頻開頭|口播開頭)|3 个.*(開頭|視頻開頭|口播開頭|hook|thumbnail))/i.test(text)) {
     return "direct_deliverable_request";
   }
   return "discussion_request";
@@ -639,7 +639,7 @@ function normalizeHallIntentSourceText(text: string): string {
 function looksLikeRepoInspectionRequest(text: string): boolean {
   const normalized = normalizeHallIntentSourceText(text);
   if (!normalized) return false;
-  return /(repo|repository|codebase|source code|scan code|scan the repo|implementation|file path|source file|entry file|看代码|看仓库|查仓库|扫描代码|扫代码|源码|仓库|实现|入口文件|文件路径|哪个文件|哪些文件)/i.test(normalized);
+  return /(repo|repository|codebase|source code|scan code|scan the repo|implementation|file path|source file|entry file|看代碼|看仓库|查仓库|扫描代碼|扫代碼|源碼|仓库|實現|入口文件|文件路徑|哪个文件|哪些文件)/i.test(normalized);
 }
 
 function isDirectResponseIntent(intent: HallOperatorIntent | undefined): intent is HallOperatorIntent {
@@ -936,20 +936,20 @@ function extractWorkspacePersonaCandidates(raw: string, fileName: string): Array
       continue;
     }
     if (fileName === "IDENTITY.md") {
-      if (/^-\s*(Name|Vibe|Role|角色|语气)\s*:/i.test(line) && !/[_(]/.test(line)) pushCandidate(line, 8);
+      if (/^-\s*(Name|Vibe|Role|角色|語氣)\s*:/i.test(line) && !/[_(]/.test(line)) pushCandidate(line, 8);
       continue;
     }
     if (fileName === "AGENTS.md") {
-      if (/^(you are|primary objective|mission|角色|任务边界|工作原则|definition of done|只做一件事|标准流程|质量门)/i.test(line)) pushCandidate(line, 9);
-      if (/^[-*]\s*(角色|语气|工作原则|边界|单一主任务|标准流程|质量门)/i.test(line)) pushCandidate(line, 9);
+      if (/^(you are|primary objective|mission|角色|任務邊界|工作原則|definition of done|只做一件事|標準流程|質量门)/i.test(line)) pushCandidate(line, 9);
+      if (/^[-*]\s*(角色|語氣|工作原則|邊界|單一主任務|標準流程|質量门)/i.test(line)) pushCandidate(line, 9);
     }
     if (fileName === "SOUL.md") {
-      if (/^(你是|角色|语气|工作原则|边界|vibe|be genuinely helpful|have opinions)/i.test(line)) pushCandidate(line, 8);
-      if (/^[-*]\s*(角色|语气|工作原则|边界|你是|文章要|文字要|先给|代码变更必须)/i.test(line)) pushCandidate(line, 9);
+      if (/^(你是|角色|語氣|工作原則|邊界|vibe|be genuinely helpful|have opinions)/i.test(line)) pushCandidate(line, 8);
+      if (/^[-*]\s*(角色|語氣|工作原則|邊界|你是|文章要|文字要|先給|代碼變更必須)/i.test(line)) pushCandidate(line, 9);
     }
     if (fileName === "README.md" || fileName === "USER.md") {
-      if (/^(mission|role|you are|角色|目标|职责)/i.test(line)) pushCandidate(line, 6);
-      if (/^[-*]\s*(mission|role|角色|目标|职责)/i.test(line)) pushCandidate(line, 6);
+      if (/^(mission|role|you are|角色|目標|職责)/i.test(line)) pushCandidate(line, 6);
+      if (/^[-*]\s*(mission|role|角色|目標|職责)/i.test(line)) pushCandidate(line, 6);
     }
   }
 
@@ -1135,10 +1135,10 @@ function buildHallRuntimeResult(input: {
       );
       const visibleParts = managerLanguage === "zh"
         ? [
-            payload.decision ?? `${dispatch.participant.displayName} 先收一下这轮。`,
-            executor ? `先给 ${executor.displayName} 开第一步。` : "",
-            visibleOrder && executionOrder.length > 1 ? `后面按 ${visibleOrder} 接。` : "",
-            visibleDoneWhen ? `这一轮做到：${visibleDoneWhen}。` : "",
+            payload.decision ?? `${dispatch.participant.displayName} 先收一下這轮。`,
+            executor ? `先給 ${executor.displayName} 開第一步。` : "",
+            visibleOrder && executionOrder.length > 1 ? `後面按 ${visibleOrder} 接。` : "",
+            visibleDoneWhen ? `這一轮做到：${visibleDoneWhen}。` : "",
           ]
         : [
             payload.decision ?? `${dispatch.participant.displayName} is landing this round.`,
@@ -1208,7 +1208,7 @@ export function compactHallCoworkerReply(content: string, language: HallResponse
   const segments = rawSegments.filter((segment) => {
     if (seen.has(segment)) return false;
     seen.add(segment);
-    return !/^(我先把|当前结果是|现阶段|一句话先锁|我这边先|这版先|我建议下一步|建议下一步|这里最重要的是|基于现有上下文|从.*角度来看|I want to clarify|At this stage|Current result:|Here is the current state|For this round|At this point|Based on the current context|The key thing is)/i.test(segment);
+    return !/^(我先把|當前結果是|現階段|一句話先锁|我這邊先|這版先|我建議下一步|建議下一步|這裡最重要的是|基于現有上下文|從.*角度來看|I want to clarify|At this stage|Current result:|Here is the current state|For this round|At this point|Based on the current context|The key thing is)/i.test(segment);
   });
   if (segments.length === 0) return normalized;
   return segments.join("<br>");
@@ -1225,7 +1225,7 @@ function looksLikeConcreteExecutionDeliverable(content: string): boolean {
     || hasInlineEnumeration
     || deliverableListCount >= 3
     || quotedItemCount >= 3
-    || /(thumbnail idea|hook 1|hook 2|hook 3|脚本初稿|thumbnail|hook 的三个版本|3 个 thumbnail idea|3 个 hook|3 条 hook|三条 hook|三个版本|方案一|方案二|方案三|版本一|版本二|版本三|开头 1|开头 2|开头 3|视频开头|口播开头|完整的三个视频开头|opening 1|opening 2|opening 3|intro 1|intro 2|intro 3|A\/B|A:|B:|must-fix|硬问题|硬缺口|可访问 URL|图片 URL|url|https?:\/\/|src\/[A-Za-z0-9._/-]+|collaboration-hall(?:-theme)?\.ts|server\.ts|hall-runtime-dispatch\.ts|orchestrator\.ts|types\.ts|README(?:\.zh-CN)?\.md|代码里|源码里|文件里|在 .*\\.ts 里)/i.test(normalized);
+    || /(thumbnail idea|hook 1|hook 2|hook 3|脚本初稿|thumbnail|hook 的三个版本|3 个 thumbnail idea|3 个 hook|3 条 hook|三条 hook|三个版本|方案一|方案二|方案三|版本一|版本二|版本三|開頭 1|開頭 2|開頭 3|視頻開頭|口播開頭|完整的三个視頻開頭|opening 1|opening 2|opening 3|intro 1|intro 2|intro 3|A\/B|A:|B:|must-fix|硬問題|硬缺口|可访問 URL|圖片 URL|url|https?:\/\/|src\/[A-Za-z0-9._/-]+|collaboration-hall(?:-theme)?\.ts|server\.ts|hall-runtime-dispatch\.ts|orchestrator\.ts|types\.ts|README(?:\.zh-CN)?\.md|代碼裡|源碼裡|文件裡|在 .*\\.ts 裡)/i.test(normalized);
 }
 
 export function enforceConcreteDeliverableReply(
@@ -1295,9 +1295,9 @@ function countListLikeDeliverableItems(content: string): number {
   const normalized = content
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/\r\n/g, "\n");
-  const lineMatches = normalized.match(/^\s*(?:开头\s*)?(?:[1-9]|[一二三四五六七八九])[、,.，．:：)\]]\s+/gmu) ?? [];
+  const lineMatches = normalized.match(/^\s*(?:開頭\s*)?(?:[1-9]|[一二三四五六七八九])[、,.，．:：)\]]\s+/gmu) ?? [];
   const inlineMatches = [
-    ...normalized.matchAll(/(?:^|[\s，,:：;；(（。！？.!?])(?:开头\s*)?([1-9]|[一二三四五六七八九])[、,.，．:：)\]]\s*/gmu),
+    ...normalized.matchAll(/(?:^|[\s，,:：;；(（。！？.!?])(?:開頭\s*)?([1-9]|[一二三四五六七八九])[、,.，．:：)\]]\s*/gmu),
   ];
   return Math.max(
     lineMatches.length,
@@ -1332,7 +1332,7 @@ function countLongDeliverableParagraphs(content: string): number {
     .map((line) => line.trim())
     .filter(Boolean)
     .filter((line) => !/^@/.test(line))
-    .filter((line) => !/^(这\s*[0-9一二三两]+\s*个(开头|版本|方案)|[0-9一二三两]+\s*个(开头|版本|方案)先|开头先|先锁住)/.test(line))
+    .filter((line) => !/^(這\s*[0-9一二三兩]+\s*个(開頭|版本|方案)|[0-9一二三兩]+\s*个(開頭|版本|方案)先|開頭先|先锁住)/.test(line))
     .filter((line) => line.length >= 40)
     .length;
 }
@@ -1340,10 +1340,10 @@ function countLongDeliverableParagraphs(content: string): number {
 function resolveRequestedDeliverableCount(task: string | undefined): number {
   const normalized = String(task || "").trim();
   if (!normalized) return 1;
-  if (/(?:exactly\s*)?(?:three|3)\b|3\s*(?:个|条|版|种|份)|三\s*(?:个|条|版|种|份)/i.test(normalized)) {
+  if (/(?:exactly\s*)?(?:three|3)\b|3\s*(?:个|条|版|種|份)|三\s*(?:个|条|版|種|份)/i.test(normalized)) {
     return 3;
   }
-  if (/\b(?:one|single|1)\b|1\s*(?:个|条|版|种|份)|一\s*(?:个|条|版|种|份)/i.test(normalized)) {
+  if (/\b(?:one|single|1)\b|1\s*(?:个|条|版|種|份)|一\s*(?:个|条|版|種|份)/i.test(normalized)) {
     return 1;
   }
   return 1;
@@ -1356,7 +1356,7 @@ function looksLikeSpokenOpeningBundle(content: string): boolean {
   if (!normalized) return false;
   const quotedParagraphCount = countStandaloneQuotedParagraphs(normalized);
   const longParagraphCount = countLongDeliverableParagraphs(normalized);
-  return /(这\s*[0-9一二三两]+\s*个开头|[0-9一二三两]+\s*个开头先|完整.*视频开头|完整可口播.*开头|可直接口播)/i.test(normalized)
+  return /(這\s*[0-9一二三兩]+\s*个開頭|[0-9一二三兩]+\s*个開頭先|完整.*視頻開頭|完整可口播.*開頭|可直接口播)/i.test(normalized)
     && (quotedParagraphCount >= 3 || longParagraphCount >= 3);
 }
 
@@ -1368,9 +1368,9 @@ function looksLikeLongSpokenOpeningsDeliverable(content: string, task?: string):
   const requiredCount = resolveRequestedDeliverableCount(task);
   const longParagraphCount = countLongDeliverableParagraphs(normalized);
   const quotedParagraphCount = countStandaloneQuotedParagraphs(normalized);
-  return /(开头|口播|首屏口播|可口播|视频首屏)/i.test(normalized)
+  return /(開頭|口播|首屏口播|可口播|視頻首屏)/i.test(normalized)
     && (quotedParagraphCount >= requiredCount || longParagraphCount >= requiredCount)
-    && !/(src\/|runtime|dispatch|orchestrator|\.ts\b|README|代码|源码|文件路径|file path)/i.test(normalized);
+    && !/(src\/|runtime|dispatch|orchestrator|\.ts\b|README|代碼|源碼|文件路徑|file path)/i.test(normalized);
 }
 
 function resolveConcreteDeliverableKind(
@@ -1381,23 +1381,23 @@ function resolveConcreteDeliverableKind(
   const normalizedIntentSource = normalizeHallIntentSourceText(normalized);
   if (
     operatorIntent?.type === "review_request"
-    || /(must-fix|review only|审核|评审|检查上一位结果|挑一下|挑出|只挑|硬问题|硬缺口)/i.test(normalized)
+    || /(must-fix|review only|审核|评审|檢查上一位結果|挑一下|挑出|只挑|硬問題|硬缺口)/i.test(normalized)
   ) {
     return "review";
   }
   if (operatorIntent?.type === "repo_scan_request" || looksLikeRepoInspectionRequest(normalizedIntentSource)) {
     return "repo_scan";
   }
-  if (/(thumbnail|缩略图)/i.test(normalized) && /(url|链接|image|图)/i.test(normalized)) {
+  if (/(thumbnail|縮略圖)/i.test(normalized) && /(url|鏈接|image|圖)/i.test(normalized)) {
     return "thumbnail_urls";
   }
-  if (/(thumbnail|缩略图)/i.test(normalized)) {
+  if (/(thumbnail|縮略圖)/i.test(normalized)) {
     return "thumbnail_ideas";
   }
-  if (/(视频开头|口播开头|开头文案|完整.*开头|完整可口播开头|video opening|spoken opening|spoken openings|intro line|intro lines|opening lines|开场白|开场文案|开头)/i.test(normalized)) {
+  if (/(視頻開頭|口播開頭|開頭文案|完整.*開頭|完整可口播開頭|video opening|spoken opening|spoken openings|intro line|intro lines|opening lines|開場白|開場文案|開頭)/i.test(normalized)) {
     return "spoken_openings";
   }
-  if (/(hook|标题|文案)/i.test(normalized)) {
+  if (/(hook|標題|文案)/i.test(normalized)) {
     return "hooks";
   }
   if (/(script|脚本|台词|分镜|storyboard|outline)/i.test(normalized)) {
@@ -1427,19 +1427,19 @@ function matchesConcreteDeliverableKind(
     case "repo_scan":
       return pathMatches.length >= 2 && (
         listCount >= 1
-        || /(结论|发现|负责|证明|说明|对应|shows|proves|responsible|handles|drives)/i.test(normalized)
+        || /(結論|發現|負责|證明|說明|對應|shows|proves|responsible|handles|drives)/i.test(normalized)
         || normalized.length >= 120
       );
     case "review":
-      return /(must-fix|不过|通过|pass|clean pass|硬问题|硬缺口|可以过|需要改)/i.test(normalized);
+      return /(must-fix|不過|通過|pass|clean pass|硬問題|硬缺口|可以過|需要改)/i.test(normalized);
     case "thumbnail_urls":
       return urlMatches.length >= requiredCount;
     case "thumbnail_ideas":
       return listCount >= requiredCount
         || quoteCount >= requiredCount
-        || (requiredCount <= 1 && /(thumbnail|缩略图)/i.test(normalized) && normalized.length >= 24);
+        || (requiredCount <= 1 && /(thumbnail|縮略圖)/i.test(normalized) && normalized.length >= 24);
     case "spoken_openings":
-      return /开头\s*[123一二三]/i.test(normalized)
+      return /開頭\s*[123一二三]/i.test(normalized)
         || (quoteCount >= requiredCount && pathMatches.length === 0)
         || (quotedParagraphCount >= requiredCount && pathMatches.length === 0)
         || (looksLikeSpokenOpeningBundle(normalized) && pathMatches.length === 0)
@@ -1447,18 +1447,18 @@ function matchesConcreteDeliverableKind(
           requiredCount > 1
           && longParagraphCount >= requiredCount
           && pathMatches.length === 0
-          && !/(src\/|runtime|dispatch|orchestrator|\.ts\b|README|代码|源码|文件路径|file path)/i.test(normalized)
+          && !/(src\/|runtime|dispatch|orchestrator|\.ts\b|README|代碼|源碼|文件路徑|file path)/i.test(normalized)
         )
         || (
           listCount >= requiredCount
           && pathMatches.length === 0
-          && !/(src\/|runtime|dispatch|orchestrator|\.ts\b|README|代码|源码|文件路径|file path)/i.test(normalized)
+          && !/(src\/|runtime|dispatch|orchestrator|\.ts\b|README|代碼|源碼|文件路徑|file path)/i.test(normalized)
         )
         || (
           requiredCount <= 1
           && longParagraphCount >= 1
           && pathMatches.length === 0
-          && !/(src\/|runtime|dispatch|orchestrator|\.ts\b|README|代码|源码|文件路径|file path)/i.test(normalized)
+          && !/(src\/|runtime|dispatch|orchestrator|\.ts\b|README|代碼|源碼|文件路徑|file path)/i.test(normalized)
         );
     case "hooks":
       return listCount >= requiredCount || quoteCount >= requiredCount;
@@ -1594,17 +1594,17 @@ function looksLikeCompletedExecutionUpdate(content: string): boolean {
   const normalized = content.replace(/\s+/g, " ").trim();
   if (!normalized) return false;
   if (looksLikeBlockedExecutionUpdate(normalized)) return false;
-  return /(这一步.*(完成|做完|够了|成立|可以交给|收住)|已经(完成|补完|锁定|收住|够了)|可直接交给|下一步.*(交给|给)|交给\s*@?[A-Za-z0-9_\-\u4e00-\u9fa5]+|现在请\s*@?[A-Za-z0-9_\-\u4e00-\u9fa5]+|就可以\s*@?[A-Za-z0-9_\-\u4e00-\u9fa5]+|继续交给\s*@?[A-Za-z0-9_\-\u4e00-\u9fa5]+|ready for review|ready to hand off|handoff|hand off|hand it to|pass(?: it)? to|turn it over to|the next step is|can go to|send this to|ship this to)/i.test(normalized);
+  return /(這一步.*(完成|做完|够了|成立|可以交給|收住)|已經(完成|補完|锁定|收住|够了)|可直接交給|下一步.*(交給|給)|交給\s*@?[A-Za-z0-9_\-\u4e00-\u9fa5]+|現在請\s*@?[A-Za-z0-9_\-\u4e00-\u9fa5]+|就可以\s*@?[A-Za-z0-9_\-\u4e00-\u9fa5]+|繼續交給\s*@?[A-Za-z0-9_\-\u4e00-\u9fa5]+|ready for review|ready to hand off|handoff|hand off|hand it to|pass(?: it)? to|turn it over to|the next step is|can go to|send this to|ship this to)/i.test(normalized);
 }
 
 function requiresConcreteDeliverableForStep(task: string | undefined): boolean {
   const normalized = String(task || "").trim();
   if (!normalized) return true;
   if (resolveConcreteDeliverableKind(normalized) !== "generic") return true;
-  if (/(承接上一步|继续推进|继续做|继续这一轮|收口这轮|检查上一位结果|指出必须修改项|review|评审|must-fix|硬问题|硬缺口|交接|handoff|next action)/i.test(normalized)) {
+  if (/(承接上一步|繼續推進|繼續做|繼續這一轮|收口這轮|檢查上一位結果|指出必須修改項|review|评審|must-fix|硬問題|硬缺口|交接|handoff|next action)/i.test(normalized)) {
     return true;
   }
-  return /(出|写|生成|产出|补|整理|收成|总结|锁定|给出|扫描|扫代码|扫描代码|看代码|看仓库|查仓库|repo|repository|codebase|source code|implementation|file path|workspace|draft|deliver|write|generate|produce|summarize|scan|inspect|review the repo|turn .* into|thumbnail|hook|script|brief|copy|idea|summary|文案|脚本|摘要|分镜|镜头|台词|样本|版本|源码|仓库|实现|文件)/i.test(normalized);
+  return /(出|寫|生成|產出|補|整理|收成|總結|锁定|給出|扫描|扫代碼|扫描代碼|看代碼|看仓库|查仓库|repo|repository|codebase|source code|implementation|file path|workspace|draft|deliver|write|generate|produce|summarize|scan|inspect|review the repo|turn .* into|thumbnail|hook|script|brief|copy|idea|summary|文案|脚本|摘要|分镜|镜頭|台词|樣本|版本|源碼|仓库|實現|文件)/i.test(normalized);
 }
 
 function buildConcreteDeliverableRetryInstruction(
@@ -1615,36 +1615,36 @@ function buildConcreteDeliverableRetryInstruction(
   const kind = resolveConcreteDeliverableKind(task, operatorIntent);
   if (kind === "repo_scan") {
     return language === "zh"
-      ? "别再讲原则或价值，下一条直接贴代码发现：至少 2 个真实文件路径，并说明每个文件证明了什么。"
+      ? "别再讲原則或價值，下一条直接贴代碼發現：至少 2 个真實文件路徑，並說明每个文件證明了什麼。"
       : "Stop meta-discussing and post concrete repo findings next: cite at least two real file paths and what each file proves.";
   }
   if (kind === "thumbnail_urls") {
     return language === "zh"
-      ? "别再讲原则或价值，下一条直接贴 3 个 thumbnail 方向和对应 URL。"
+      ? "别再讲原則或價值，下一条直接贴 3 个 thumbnail 方向和對應 URL。"
       : "Stop meta-discussing and post the concrete deliverable next: three thumbnail directions plus their URLs.";
   }
   if (kind === "thumbnail_ideas") {
     return language === "zh"
-      ? "别再讲原则或价值，下一条直接贴 3 个 thumbnail 方向。"
+      ? "别再讲原則或價值，下一条直接贴 3 个 thumbnail 方向。"
       : "Stop meta-discussing and post the concrete deliverable next: three thumbnail directions.";
   }
   if (kind === "spoken_openings") {
     return language === "zh"
-      ? "别再讲原则或价值，下一条直接贴 3 个完整可口播的视频开头。"
+      ? "别再讲原則或價值，下一条直接贴 3 个完整可口播的視頻開頭。"
       : "Stop meta-discussing and post the concrete deliverable next: three complete spoken video openings.";
   }
   if (kind === "hooks") {
     return language === "zh"
-      ? "别再讲原则或价值，下一条直接贴 3 个 hook。"
+      ? "别再讲原則或價值，下一条直接贴 3 个 hook。"
       : "Stop meta-discussing and post the concrete deliverable next: three hooks.";
   }
   if (kind === "script") {
     return language === "zh"
-      ? "别再讲原则或价值，下一条直接贴脚本/台词/分镜初稿。"
+      ? "别再讲原則或價值，下一条直接贴脚本/台词/分镜初稿。"
       : "Stop meta-discussing and post the concrete deliverable next: the draft script, lines, or storyboard.";
   }
   return language === "zh"
-    ? "别再讲原则或价值，下一条直接贴具体产物。"
+    ? "别再讲原則或價值，下一条直接贴具體產物。"
     : "Stop meta-discussing and post the concrete deliverable in the next reply.";
 }
 
@@ -1656,36 +1656,36 @@ function buildConcreteExecutionOutputRequirement(
   const kind = resolveConcreteDeliverableKind(task, operatorIntent);
   if (kind === "repo_scan") {
     return language === "zh"
-      ? "这一步必须直接贴 repo 发现：至少 3 个真实文件路径，并说明每个文件负责什么或证明了什么。"
+      ? "這一步必須直接贴 repo 發現：至少 3 个真實文件路徑，並說明每个文件負责什麼或證明了什麼。"
       : "This step must post concrete repo findings: cite at least three real file paths and what each file is responsible for or proves.";
   }
   if (kind === "thumbnail_urls") {
     return language === "zh"
-      ? "这一步必须直接贴交付物：3 个 thumbnail 方向，并给出对应可访问 URL。"
+      ? "這一步必須直接贴交付物：3 个 thumbnail 方向，並給出對應可访問 URL。"
       : "This step must post the deliverable itself: three thumbnail directions plus their accessible URLs.";
   }
   if (kind === "thumbnail_ideas") {
     return language === "zh"
-      ? "这一步必须直接贴交付物：3 个 thumbnail 方向。"
+      ? "這一步必須直接贴交付物：3 个 thumbnail 方向。"
       : "This step must post the deliverable itself: three thumbnail directions.";
   }
   if (kind === "spoken_openings") {
     return language === "zh"
-      ? "这一步必须直接贴交付物：3 个完整可口播的视频开头。"
+      ? "這一步必須直接贴交付物：3 个完整可口播的視頻開頭。"
       : "This step must post the deliverable itself: three complete spoken video openings.";
   }
   if (kind === "hooks") {
     return language === "zh"
-      ? "这一步必须直接贴交付物：3 个 hook 完整版本。"
+      ? "這一步必須直接贴交付物：3 个 hook 完整版本。"
       : "This step must post the deliverable itself: three full hook versions.";
   }
   if (kind === "script") {
     return language === "zh"
-      ? "这一步必须直接贴交付物：脚本/台词/分镜初稿。"
+      ? "這一步必須直接贴交付物：脚本/台词/分镜初稿。"
       : "This step must post the deliverable itself: the draft script, lines, or storyboard.";
   }
   return language === "zh"
-    ? "这一步必须直接贴交付物本身，不要只评论方向。"
+    ? "這一步必須直接贴交付物本身，不要只评論方向。"
     : "This step must post the concrete deliverable itself, not just commentary about the direction.";
 }
 
@@ -1698,7 +1698,7 @@ function looksLikeMetaExecutionDiscussion(content: string): boolean {
     || /https?:\/\//i.test(normalized)
     || /(A\/B|A:|B:|方案一|方案二|版本一|版本二|脚本初稿|thumbnail idea|hook 1|hook 2|must-fix)/i.test(normalized);
   if (hasConcreteShape) return false;
-  return /(第一版里|最好|更适合|这样|不然|价值|观众|画面|样本|约束|风险|方向|更像|说明|证明|优先|建议|适合|最稳|关键不是|缺的角度|最该|这版.*(更|会)|不会被.*带跑|一眼读完|人工|协调成本)/i.test(normalized);
+  return /(第一版裡|最好|更适合|這樣|不然|價值|觀眾|畫面|樣本|約束|風险|方向|更像|說明|證明|優先|建議|适合|最稳|關鍵不是|缺的角度|最該|這版.*(更|會)|不會被.*帶跑|一眼讀完|人工|協調成本)/i.test(normalized);
 }
 
 function looksLikeBlockedExecutionUpdate(content: string): boolean {
@@ -1707,7 +1707,7 @@ function looksLikeBlockedExecutionUpdate(content: string): boolean {
     .replace(/\s+/g, " ")
     .trim();
   if (!normalized) return false;
-  return /(这一步.*卡住|先卡住了|当前.*卡住|被卡住|卡在|阻塞|缺的是|缺少|缺失|拿不到|没有.*(上下文|代码|文件|权限|信息)|无法继续|不能继续(?:这一棒|往下|执行)|still need|still missing|blocked on|blocked by|can't continue|cannot continue|need more context|need the repo|need the file)/i.test(normalized);
+  return /(這一步.*卡住|先卡住了|當前.*卡住|被卡住|卡在|阻塞|缺的是|缺少|缺失|拿不到|沒有.*(上下文|代碼|文件|權限|信息)|無法繼續|不能繼續(?:這一棒|往下|執行)|still need|still missing|blocked on|blocked by|can't continue|cannot continue|need more context|need the repo|need the file)/i.test(normalized);
 }
 
 function looksLikeNeedsAnotherPass(content: string): boolean {
@@ -1717,7 +1717,7 @@ function looksLikeNeedsAnotherPass(content: string): boolean {
     .trim();
   if (!normalized) return false;
   if (looksLikeBlockedExecutionUpdate(normalized)) return false;
-  return /(我先再|我还要再|我再补一轮|我再改一轮|我先继续改|我先补完|需要我再|我继续把这一步|one more pass|another pass|i will revise|i'll revise|i will keep refining|i'll keep refining|i need one more pass|let me tighten this)/i.test(normalized);
+  return /(我先再|我還要再|我再補一轮|我再改一轮|我先繼續改|我先補完|需要我再|我繼續把這一步|one more pass|another pass|i will revise|i'll revise|i will keep refining|i'll keep refining|i need one more pass|let me tighten this)/i.test(normalized);
 }
 
 function resolveHallRuntimeMessageKind(
@@ -1947,21 +1947,21 @@ function buildFallbackVisibleContent(input: HallRuntimeDispatchInput, rawText: s
   );
   if (input.mode === "discussion" && input.participant.semanticRole === "manager") {
     return language === "zh"
-      ? `${input.participant.displayName} 先收住这轮，直接定人开做。`
+      ? `${input.participant.displayName} 先收住這轮，直接定人開做。`
       : `${input.participant.displayName} landed this round and the next owner can start now.`;
   }
   if (input.mode === "discussion") {
     return language === "zh"
-      ? `${input.participant.displayName} 补了一个关键角度。`
+      ? `${input.participant.displayName} 補了一個關鍵角度。`
       : `${input.participant.displayName} added one useful angle.`;
   }
   if (input.mode === "handoff") {
     return language === "zh"
-      ? `${input.participant.displayName} 接棒了，继续往下做。`
+      ? `${input.participant.displayName} 接棒了，繼續往下做。`
       : `${input.participant.displayName} took the handoff and is moving it forward.`;
   }
   return language === "zh"
-    ? `${input.participant.displayName} 把这一步往前推进了。`
+    ? `${input.participant.displayName} 把這一步往前推進了。`
     : `${input.participant.displayName} moved this step forward.`;
 }
 
@@ -2334,7 +2334,7 @@ function sanitizeHallVisibleRuntimeText(raw: string | undefined): string {
     .filter((line) => !/^\[\/?tool\]/i.test(line))
     .filter((line) => !/^```(?:ts|tsx|js|jsx|json|sh|bash)?$/i.test(line))
     .filter((line) => !/^(import|export)\s+/i.test(line))
-    .filter((line) => !/(数据缺失|未验证素材|验收标准|创意约束|not a verified finding|validation constraint)/i.test(line));
+    .filter((line) => !/(數據缺失|未驗證素材|驗收標準|創意約束|not a verified finding|validation constraint)/i.test(line));
   if (lines.length === 0 && value.includes("<hall-structured>")) {
     return "";
   }
@@ -2353,9 +2353,9 @@ function stripCleanHallThreadContinuationLead(
   }
   let cleaned = raw.trim();
   cleaned = cleaned
-    .replace(/^(?:对|没错|是的|对的)[，,]\s*这样[^。！？.!?]{0,80}[。！？.!?]\s*/u, "")
-    .replace(/^(?:对|没错|是的|对的)[，,\s]+/u, "")
-    .replace(/^(?:那我(?:就|直接)?|我会再改一个细节|我会再补一个点|我会再|我再|再往前一点|再补一个点|继续往下压的话)[：:，,]\s*/u, "")
+    .replace(/^(?:對|沒錯|是的|對的)[，,]\s*這樣[^。！？.!?]{0,80}[。！？.!?]\s*/u, "")
+    .replace(/^(?:對|沒錯|是的|對的)[，,\s]+/u, "")
+    .replace(/^(?:那我(?:就|直接)?|我會再改一個细節|我會再補一個點|我會再|我再|再往前一點|再補一個點|繼續往下壓的話)[：:，,]\s*/u, "")
     .replace(/^(?:Exactly|Yeah|Yes|Also)[,:\s]+/i, "")
     .replace(/^(?:One more tweak|I'll refine one more detail|I will refine one more detail)[,:\s]+/i, "");
   return cleaned.trim() || raw;

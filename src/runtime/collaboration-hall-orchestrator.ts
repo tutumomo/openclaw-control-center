@@ -977,14 +977,14 @@ function classifyHallOperatorIntent(content: string): HallOperatorIntent {
   const normalized = trimmed.toLowerCase();
   const strongTaskSignal = [
     /\b(build|fix|implement|create|design|plan|make|ship|debug|investigate|review|prototype|brainstorm|research|analyze|animate|visuali[sz]e)\b/i,
-    /(帮我|请帮|请你|麻烦|需要|我想|我想要|我想做|希望|制作|做一个|设计|策划|规划|分析|研究|实现|修|新增|创建|检查|排查|审核|产出|整理|写一个|准备|生成|可视化|动画|方案|创意|策略|发布|故事板|脚本)/,
+    /(幫我|請幫|請你|麻烦|需要|我想|我想要|我想做|希望|製作|做一个|設計|策划|規划|分析|研究|實現|修|新增|創建|檢查|排查|审核|產出|整理|寫一个|準備|生成|可視化|動畫|方案|創意|策略|發布|故事板|脚本)/,
   ].some((pattern) => pattern.test(trimmed));
   if (strongTaskSignal) return "task_request";
 
   const discussionSignal = [
     /[?？]/,
     /\b(how|what|why|which|should|could|can|ideas?|advice|approach|direction|options?)\b/i,
-    /(如何|怎么|为什么|是否|要不要|应该|可以怎么|思路|建议|方向|想法|比较|评估|怎么做|做什么)/,
+    /(如何|怎麼|為什麼|是否|要不要|應該|可以怎麼|思路|建議|方向|想法|比較|评估|怎麼做|做什麼)/,
   ].some((pattern) => pattern.test(trimmed));
   if (discussionSignal) return "discussion_request";
 
@@ -1068,37 +1068,37 @@ function buildLobbyHallReply(participant: HallParticipant, rawContent: string): 
   if (isHallGreetingOnly(rawContent)) {
     if (participant.semanticRole === "planner") {
       return language === "zh"
-        ? `${participant.displayName} 在。你可以直接描述想完成的任务、限制和 done_when；如果只是想点名某个人，也可以直接 @ 他。`
+        ? `${participant.displayName} 在。你可以直接描述想完成的任務、限製和 done_when；如果只是想點名某個人，也可以直接 @ 他。`
         : `${participant.displayName} is here. You can describe the task, constraints, and done_when directly, or @ a specific agent if you want to address someone.`;
     }
     return language === "zh"
-      ? `${participant.displayName} 在。你可以先说清楚任务目标，或者直接 @ 某个 agent 开始对话。`
+      ? `${participant.displayName} 在。你可以先說清楚任務目標，或者直接 @ 某個 agent 開始對話。`
       : `${participant.displayName} is here. You can clarify the goal first, or start by @mentioning a specific agent.`;
   }
   if (intent === "discussion_request" || intent === "task_request") {
     if (participant.semanticRole === "planner") {
       return language === "zh"
-        ? `${participant.displayName} 收到。我会先把这件事收敛成一条可讨论的任务线程，然后拉相关 agent 一起讨论目标、限制、风险和执行顺序。`
+        ? `${participant.displayName} 收到。我會先把這件事收敛成一条可討論的任務線程，然後拉相關 agent 一起討論目標、限製、風险和執行顺序。`
         : `${participant.displayName} got it. I will first turn this into a discussable task thread, then bring the relevant agents in to discuss goals, constraints, risks, and execution order.`;
     }
     if (participant.semanticRole === "manager") {
       return language === "zh"
-        ? `${participant.displayName} 收到。我们会先在大厅里展开讨论，再由你来决定谁先执行、谁后执行。`
+        ? `${participant.displayName} 收到。我們會先在大厅裡展開討論，再由你來决定谁先執行、谁後執行。`
         : `${participant.displayName} got it. We will discuss it in the hall first, then you can decide who should execute first and who should follow.`;
     }
   }
   if (participant.semanticRole === "planner") {
     return language === "zh"
-      ? `${participant.displayName} 收到。你这条消息还没有绑定任务线程；如果这是一个新任务，我可以先帮你把目标、限制和完成标准收敛成第一张线程卡。`
+      ? `${participant.displayName} 收到。你這条消息還沒有绑定任務線程；如果這是一個新任務，我可以先幫你把目標、限製和完成標準收敛成第一张線程卡。`
       : `${participant.displayName} got it. This message is not attached to a task thread yet; if this is a new task, I can first help turn the goal, constraints, and definition of done into the first thread card.`;
   }
   if (participant.semanticRole === "manager") {
     return language === "zh"
-      ? `${participant.displayName} 收到。先在大厅里把任务目标说清楚，我们再决定由谁执行。`
+      ? `${participant.displayName} 收到。先在大厅裡把任務目標說清楚，我們再决定由谁執行。`
       : `${participant.displayName} got it. Let us clarify the task goal in the hall first, then decide who should execute it.`;
   }
   return language === "zh"
-    ? `${participant.displayName} 收到了你的大厅消息。如果这是一个新任务，请先说明目标和完成标准；如果是定向问题，也可以继续直接 @ 我。`
+    ? `${participant.displayName} 收到了你的大厅消息。如果這是一個新任務，請先說明目標和完成標準；如果是定向問題，也可以繼續直接 @ 我。`
     : `${participant.displayName} received your hall message. If this is a new task, please explain the goal and definition of done first; if it is a targeted question, you can keep @mentioning me directly.`;
 }
 
@@ -1276,13 +1276,13 @@ function listRecentDiscussionParticipants(
 }
 
 function requiresMultiStepExecution(text: string): boolean {
-  return /(交接|handoff|接着做|然后|下一步|多阶段|多步|配合|分工|review|审核|检查|风险|验证|素材|brief|storyboard|样片|sample|first pass|feedback|handoff|next step|follow-up|multi-step|collaborat)/i.test(
+  return /(交接|handoff|接着做|然後|下一步|多階段|多步|配合|分工|review|审核|檢查|風险|驗證|素材|brief|storyboard|樣片|sample|first pass|feedback|handoff|next step|follow-up|multi-step|collaborat)/i.test(
     text,
   );
 }
 
 function requiresReviewFollowup(text: string): boolean {
-  return /(review|审核|评审|检查|风险|验证|feedback|approve|approval|sign-?off)/i.test(text);
+  return /(review|审核|评审|檢查|風险|驗證|feedback|approve|approval|sign-?off)/i.test(text);
 }
 
 function followupRoleOrderForDomain(
@@ -1343,8 +1343,8 @@ function buildExecutionItemTask(
   if (!participant) {
     return language === "zh"
       ? (index === 0
-        ? `先把“${title}”的第一步做成可评审结果${focus ? `，重点是：${focus}` : "。"}`
-        : `承接“${title}”的下一步并把结果贴回大厅${focus ? `，重点延续：${focus}` : "。"}`
+        ? `先把“${title}”的第一步做成可评審結果${focus ? `，重點是：${focus}` : "。"}`
+        : `承接“${title}”的下一步並把結果贴回大厅${focus ? `，重點延續：${focus}` : "。"}`
       )
       : (index === 0
         ? `Take the first concrete pass on "${title}"${focus ? `, focusing on ${focus}` : ""}.`
@@ -1353,32 +1353,32 @@ function buildExecutionItemTask(
   }
   if (participant.semanticRole === "planner") {
     if (language === "zh") {
-      return `先把“${title}”收成一版明确方向：目标、范围、约束和成功标准${focus ? `，重点围绕：${focus}` : "。"}`
+      return `先把“${title}”收成一版明確方向：目標、范围、約束和成功標準${focus ? `，重點围绕：${focus}` : "。"}`
       ;
     }
     return `Turn "${title}" into a clear first-pass direction with scope, constraints, and success criteria${focus ? `, centered on ${focus}` : ""}.`;
   }
   if (participant.semanticRole === "coder") {
     if (language === "zh") {
-      return `完成“${title}”的第一版执行结果，并把产物贴回群里${focus ? `，重点落实：${focus}` : "。"}`
+      return `完成“${title}”的第一版執行結果，並把產物贴回群裡${focus ? `，重點落實：${focus}` : "。"}`
       ;
     }
     return `Deliver the first concrete pass for "${title}" and leave a reviewable artifact in the thread${focus ? `, focusing on ${focus}` : ""}.`;
   }
   if (participant.semanticRole === "reviewer") {
-    if (language === "zh") return `只看上一位交付的结果，指出必须改的一点；没硬 blocker 就直接交给下一位${focus ? `，重点盯：${focus}` : "。"}`
+    if (language === "zh") return `只看上一位交付的結果，指出必須改的一點；沒硬 blocker 就直接交給下一位${focus ? `，重點盯：${focus}` : "。"}`
     ;
     return `Review the previous pass for "${title}", call out only the must-fix point, and if there is no real blocker, send it straight to the next owner${focus ? `, especially around ${focus}` : ""}.`;
   }
   if (participant.semanticRole === "manager") {
-    if (language === "zh") return `收住这轮结果，锁一句结论和下一步；后面还有 owner 就直接交棒${focus ? `，重点别漏：${focus}` : "。"}`
+    if (language === "zh") return `收住這轮結果，锁一句結論和下一步；後面還有 owner 就直接交棒${focus ? `，重點别漏：${focus}` : "。"}`
     ;
     return `Close the loop on "${title}", confirm the action items and next decision, and decide whether the chain should continue${focus ? `, making sure ${focus} is covered` : ""}.`;
   }
   if (language === "zh") {
     return index === 0
-      ? `先把“${title}”做成第一版可评审结果${focus ? `，重点是：${focus}` : "。"}`
-      : `承接“${title}”的下一步并继续推进${focus ? `，重点延续：${focus}` : "。"}`
+      ? `先把“${title}”做成第一版可评審結果${focus ? `，重點是：${focus}` : "。"}`
+      : `承接“${title}”的下一步並繼續推進${focus ? `，重點延續：${focus}` : "。"}`
       ;
   }
   return index === 0
@@ -1396,7 +1396,7 @@ function summarizeExecutionFocus(taskCard: HallTaskCard, language: HallResponseL
   if (!sentence) return undefined;
   const stripped = sentence
     .replace(new RegExp(`^${escapeRegExp(taskCard.title)}[:：,，\\s-]*`, "i"), "")
-    .replace(/^(关于|针对|For|About)\s*/i, "")
+    .replace(/^(關于|针對|For|About)\s*/i, "")
     .trim();
   if (!stripped) return undefined;
   const max = language === "zh" ? 34 : 64;
@@ -1418,18 +1418,18 @@ function buildExecutionItemHandoff(
   if (index === 0 && doneWhen) {
     return nextParticipant
       ? (language === "zh"
-        ? `做到“${doneWhen}”就把结果贴回大厅，@${nextParticipant.displayName} 接着做。`
+        ? `做到“${doneWhen}”就把結果贴回大厅，@${nextParticipant.displayName} 接著做。`
         : `When this pass reaches "${doneWhen}" or is at least reviewable, post the result in the hall and @${nextParticipant.displayName} to continue.`)
       : doneWhen;
   }
   if (nextParticipant) {
     return language === "zh"
-      ? `把结果贴回大厅，@${nextParticipant.displayName} 接着做。`
+      ? `把結果贴回大厅，@${nextParticipant.displayName} 接著做。`
       : `Post the result in the hall and @${nextParticipant.displayName} with what changed, where the artifact lives, what remains, and what the next step should be.`;
   }
   if (participant?.semanticRole === "reviewer") {
     return language === "zh"
-      ? "当审核结论和必须修改项已经在大厅里说清楚时收尾。"
+      ? "當審核結論和必須修改項已經在大厅裡說清楚時收尾。"
       : "Close once the review verdict and required changes are explicit in the hall.";
   }
   return doneWhen;
@@ -1473,8 +1473,8 @@ function buildBlockedExecutionSummary(taskCard: HallTaskCard, participant: HallP
   const taskSummary = summarizeExecutionItemTask(taskCard, participant.participantId, language);
   if (language === "zh") {
     return taskSummary
-      ? `${participant.displayName} 这一步先卡住了，缺的是“${taskSummary}”相关信息。补齐后直接继续这一棒。`
-      : `${participant.displayName} 这一步先卡住了，补齐信息后再继续。`;
+      ? `${participant.displayName} 這一步先卡住了，缺的是“${taskSummary}”相關信息。補齐後直接繼續這一棒。`
+      : `${participant.displayName} 這一步先卡住了，補齐信息後再繼續。`;
   }
   return taskSummary
     ? `${participant.displayName} marked the chain as blocked while working on "${taskSummary}". Once the missing input is back in the hall, continue this same step.`
@@ -1486,8 +1486,8 @@ function buildReadyForReviewSummary(taskCard: HallTaskCard, participant: HallPar
   const taskSummary = summarizeExecutionItemTask(taskCard, participant.participantId, language);
   if (language === "zh") {
     return taskSummary
-      ? `${participant.displayName} 把“${taskSummary}”做到可评审了，现在请老板评审。`
-      : `${participant.displayName} 这一步已经可评审了，现在请老板评审。`;
+      ? `${participant.displayName} 把“${taskSummary}”做到可评審了，現在請老板评審。`
+      : `${participant.displayName} 這一步已經可评審了，現在請老板评審。`;
   }
   return taskSummary
     ? `${participant.displayName} moved "${taskSummary}" to a reviewable state and handed this step into review.`
@@ -1508,13 +1508,13 @@ function buildReviewSummary(
   if (language === "zh") {
     if (outcome === "approved") {
       return taskSummary
-        ? `${reviewer.displayName} 看过了，“${taskSummary}”可以过。${trimmedNote ? ` ${trimmedNote}` : ""}`.trim()
-        : `${reviewer.displayName} 看过了，这一轮可以过。${trimmedNote ? ` ${trimmedNote}` : ""}`.trim();
+        ? `${reviewer.displayName} 看過了，“${taskSummary}”可以過。${trimmedNote ? ` ${trimmedNote}` : ""}`.trim()
+        : `${reviewer.displayName} 看過了，這一轮可以過。${trimmedNote ? ` ${trimmedNote}` : ""}`.trim();
     }
-    const ownerMention = owner ? `@${owner.displayName}` : "当前 owner";
+    const ownerMention = owner ? `@${owner.displayName}` : "當前 owner";
     return taskSummary
-      ? `${reviewer.displayName} 看过了，这一步还不能过。${ownerMention} 先把“${taskSummary}”改掉。${trimmedNote ? ` ${trimmedNote}` : ""}`.trim()
-      : `${reviewer.displayName} 看过了，这一轮还不能过。${ownerMention} 先按 review 改一轮。${trimmedNote ? ` ${trimmedNote}` : ""}`.trim();
+      ? `${reviewer.displayName} 看過了，這一步還不能過。${ownerMention} 先把“${taskSummary}”改掉。${trimmedNote ? ` ${trimmedNote}` : ""}`.trim()
+      : `${reviewer.displayName} 看過了，這一轮還不能過。${ownerMention} 先按 review 改一轮。${trimmedNote ? ` ${trimmedNote}` : ""}`.trim();
   }
   if (outcome === "approved") {
     return taskSummary
@@ -1712,9 +1712,9 @@ export async function assignHallTaskExecution(
   const handoffContent = (() => {
     if (language === "zh") {
       if (input.note?.trim()) {
-        return `${ownerParticipant.displayName} 接棒。先做：${ownerTask || "推进第一步执行"}。${input.note.trim()}`;
+        return `${ownerParticipant.displayName} 接棒。先做：${ownerTask || "推進第一步執行"}。${input.note.trim()}`;
       }
-      return `${ownerParticipant.displayName} 接棒。先做：${ownerTask || "推进第一步执行"}。${ownerHandoff ? ownerHandoff : "做完就把结果贴回大厅。"}`
+      return `${ownerParticipant.displayName} 接棒。先做：${ownerTask || "推進第一步執行"}。${ownerHandoff ? ownerHandoff : "做完就把結果贴回大厅。"}`
     }
     if (input.note?.trim()) {
       return `${ownerParticipant.displayName} took this on. First step: ${ownerTask || "move the next execution slice forward"}. ${input.note.trim()}`;
@@ -2584,19 +2584,19 @@ function determineDiscussionTurnParticipants(input: {
 }
 
 function requestsMultiPerspectiveDiscussion(text: string): boolean {
-  return /(大家|你们|各自|分别|一起讨论|多角度|不同角度|给点意见|怎么看|有什么意见|brainstorm|different perspectives|everyone|each of you|discuss together)/i.test(text);
+  return /(大家|你們|各自|分别|一起討論|多角度|不同角度|給點意見|怎麼看|有什麼意見|brainstorm|different perspectives|everyone|each of you|discuss together)/i.test(text);
 }
 
 function requestsDiscussionDecision(text: string): boolean {
-  return /(收口|总结|拍板|定一下|决策|给个结论|下结论|谁先做|谁来做|谁负责|执行顺序|下一步|owner|executor|decision|summari[sz]e|wrap up|who should|next step)/i.test(text);
+  return /(收口|總結|拍板|定一下|决策|給个結論|下結論|谁先做|谁來做|谁負责|執行顺序|下一步|owner|executor|decision|summari[sz]e|wrap up|who should|next step)/i.test(text);
 }
 
 function requestsDiscussionContinuation(text: string): boolean {
-  return /(继续讨论|继续聊|先讨论|先聊|先只讨论|只讨论|不急着收口|先别收口|先不要收口|不急着总结|先别总结|先不要总结|不要总结|先不拍板|先别拍板|先不要拍板|不要拍板|先别给结论|先不要给结论|别急着定|先不要定|先别定)/i.test(text);
+  return /(繼續討論|繼續聊|先討論|先聊|先只討論|只討論|不急着收口|先别收口|先不要收口|不急着總結|先别總結|先不要總結|不要總結|先不拍板|先别拍板|先不要拍板|不要拍板|先别給結論|先不要給結論|别急着定|先不要定|先别定)/i.test(text);
 }
 
 function requestsExecutionContinuation(text: string): boolean {
-  return /(继续执行|继续这一步|继续当前步骤|继续当前执行|按原计划继续|接着做这一步|接着做当前步骤|接着往下做|就继续做|继续推进|resume execution|continue execution|continue this step|keep going|keep working on|finish this step)/i.test(text);
+  return /(繼續執行|繼續這一步|繼續當前步骤|繼續當前執行|按原計划繼續|接着做這一步|接着做當前步骤|接着往下做|就繼續做|繼續推進|resume execution|continue execution|continue this step|keep going|keep working on|finish this step)/i.test(text);
 }
 
 function classifyHallDiscussionFollowupIntent(
@@ -2606,16 +2606,16 @@ function classifyHallDiscussionFollowupIntent(
   const normalizedIntentSource = normalizeHallIntentSourceText(normalized);
   if (!normalized) return "discussion_request";
   if (requestsDiscussionContinuation(normalized)) return "discussion_request";
-  if (/(收一下|收个口|给个结论|拍板|定一下|做决定|作决定|第一执行者|建议第一位执行者|先给.*第一步|给.*第一步|谁先做|谁来做第一步|谁来先做|执行顺序|下一步由谁|谁负责|owner|executor|decision|wrap up|summari[sz]e)/i.test(normalized)) {
+  if (/(收一下|收个口|給个結論|拍板|定一下|做决定|作决定|第一執行者|建議第一位執行者|先給.*第一步|給.*第一步|谁先做|谁來做第一步|谁來先做|執行顺序|下一步由谁|谁負责|owner|executor|decision|wrap up|summari[sz]e)/i.test(normalized)) {
     return "decision_request";
   }
   if (looksLikeRepoInspectionRequest(normalizedIntentSource)) {
     return "repo_scan_request";
   }
-  if (/(must-fix|review|审核|评审|检查|挑一下|挑出|只挑|硬问题|硬缺口)/i.test(normalized)) {
+  if (/(must-fix|review|审核|评审|檢查|挑一下|挑出|只挑|硬問題|硬缺口)/i.test(normalized)) {
     return "review_request";
   }
-  if (/(给我|给一下|直接给|你给|你来|你去|请你|帮我|直接出|出一下|写一下|写一版|给一版|直接贴|贴一下|去扫|扫一下|看一下|查一下|产出|生成|整理|总结|扫描|优化|改一下|改一版|改版|再优化|减字|加图|加一些图|润色|收紧|scan|inspect|check|review|write|draft|produce|generate|optimize|revise|polish|tighten|show me|give me|please give|please write|please scan|can you|could you|完整的?.*(开头|口播|脚本|文案|版本)|三个?.*(开头|视频开头|口播开头)|3 个.*(开头|视频开头|口播开头|hook|thumbnail))/i.test(normalized)) {
+  if (/(給我|給一下|直接給|你給|你來|你去|請你|幫我|直接出|出一下|寫一下|寫一版|給一版|直接贴|贴一下|去扫|扫一下|看一下|查一下|產出|生成|整理|總結|扫描|優化|改一下|改一版|改版|再優化|减字|加圖|加一些圖|润色|收紧|scan|inspect|check|review|write|draft|produce|generate|optimize|revise|polish|tighten|show me|give me|please give|please write|please scan|can you|could you|完整的?.*(開頭|口播|脚本|文案|版本)|三个?.*(開頭|視頻開頭|口播開頭)|3 个.*(開頭|視頻開頭|口播開頭|hook|thumbnail))/i.test(normalized)) {
     return "direct_deliverable_request";
   }
   return "discussion_request";
@@ -2632,11 +2632,11 @@ function normalizeHallIntentSourceText(text: string): string {
 function looksLikeRepoInspectionRequest(text: string): boolean {
   const normalized = normalizeHallIntentSourceText(text);
   if (!normalized) return false;
-  return /(repo|repository|codebase|source code|scan code|scan the repo|implementation|file path|source file|entry file|看代码|看仓库|查仓库|扫描代码|扫代码|源码|仓库|实现|入口文件|文件路径|哪个文件|哪些文件)/i.test(normalized);
+  return /(repo|repository|codebase|source code|scan code|scan the repo|implementation|file path|source file|entry file|看代碼|看仓库|查仓库|扫描代碼|扫代碼|源碼|仓库|實現|入口文件|文件路徑|哪个文件|哪些文件)/i.test(normalized);
 }
 
 function requestsConcreteDeliverable(text: string): boolean {
-  return /(先出|先给|直接出|先写|写一个|给我一版|来一版|草稿|初稿|脚本|beat sheet|storyboard|分镜|outline|大纲|第一版|draft|first draft|first pass|deliverable|产出一版|出个方案|出一个方案)/i.test(text);
+  return /(先出|先給|直接出|先寫|寫一个|給我一版|來一版|草稿|初稿|脚本|beat sheet|storyboard|分镜|outline|大纲|第一版|draft|first draft|first pass|deliverable|產出一版|出个方案|出一个方案)/i.test(text);
 }
 
 function countDistinctAgentContributors(messages: HallMessage[], openedAt?: string): number {
@@ -2860,7 +2860,7 @@ function buildMissingConcreteDeliverableSummary(taskCard: HallTaskCard, particip
   const currentExecutionItem = getCurrentExecutionItem(taskCard);
   const currentTask = currentExecutionItem?.task?.trim() || taskCard.doneWhen?.trim() || "";
   if (language === "zh") {
-    return `${participant.displayName} 这一棒还没把具体交付物贴出来，继续当前步骤：${currentTask || "把结果直接贴回群里。"}`
+    return `${participant.displayName} 這一棒還沒把具體交付物贴出來，繼續當前步骤：${currentTask || "把結果直接贴回群裡。"}`
       .trim();
   }
   return `${participant.displayName} has not posted the concrete deliverable for this step yet. Continue the current step: ${currentTask || "post the actual result back into the hall."}`;
@@ -3055,17 +3055,17 @@ function buildAutomaticRuntimeHandoffInput(
   const currentResult = taskCard.latestSummary?.trim()
     || directive?.nextStep?.trim()
     || (language === "zh"
-      ? `${fromParticipant.displayName} 已完成当前这一步。`
+      ? `${fromParticipant.displayName} 已完成當前這一步。`
       : `${fromParticipant.displayName} completed the current execution item.`);
   const goal = nextExecutionItem?.task?.trim()
     || directive?.nextStep?.trim()
     || currentExecutionItem?.handoffWhen?.trim()
     || taskCard.doneWhen?.trim()
-    || (language === "zh" ? "继续推进下一步执行。" : "Continue the next execution step.");
+    || (language === "zh" ? "繼續推進下一步執行。" : "Continue the next execution step.");
   const doneWhen = nextExecutionItem?.handoffWhen?.trim()
     || taskCard.doneWhen?.trim()
     || nextExecutionItem?.task?.trim()
-    || (language === "zh" ? "这一轮产出已可评审。" : "This pass is reviewable.");
+    || (language === "zh" ? "這一轮產出已可评審。" : "This pass is reviewable.");
   return {
     goal,
     currentResult,
@@ -3523,7 +3523,7 @@ function buildGeneratedHallReply(
     return {
       kind: "status",
       content: language === "zh"
-        ? `${participant.displayName} 继续做这一棒，下一条只贴结果和下一步。`
+        ? `${participant.displayName} 繼續做這一棒，下一条只贴結果和下一步。`
         : `${participant.displayName} is on this step and will post the concrete result next.`,
       payload: {
         taskStage: "execution",
@@ -3537,7 +3537,7 @@ function buildGeneratedHallReply(
     return {
       kind: "review",
       content: language === "zh"
-        ? `${participant.displayName} 先只挑必须改的点；没硬伤就直接让下一步继续。`
+        ? `${participant.displayName} 先只挑必須改的點；沒硬伤就直接讓下一步繼續。`
         : `${participant.displayName} is checking only the must-fix issues; if there is no hard blocker, the next step should continue.`,
       payload: {
         taskStage: "review",
@@ -3591,7 +3591,7 @@ function buildGeneratedHallReply(
     const preservedProposal = taskCard.proposal?.trim()
       || taskCard.latestSummary?.trim()
       || (language === "zh"
-        ? `先把“${title}”这一轮讨论收成一版可执行方案。`
+        ? `先把“${title}”這一轮討論收成一版可執行方案。`
         : `Turn this discussion about "${title}" into an executable first plan.`);
     const doneWhen = task?.definitionOfDone.length
       ? task.definitionOfDone.join("; ")
@@ -3602,13 +3602,13 @@ function buildGeneratedHallReply(
         ? (findParticipant(hall.participants, item.handoffToParticipantId)?.displayName ?? item.handoffToParticipantId)
         : undefined;
       return language === "zh"
-        ? `${index + 1}. ${participantLabel}：${item.task}${nextLabel ? `；然后交给 ${nextLabel}` : ""}`
+        ? `${index + 1}. ${participantLabel}：${item.task}${nextLabel ? `；然後交給 ${nextLabel}` : ""}`
         : `${index + 1}. ${participantLabel}: ${item.task}${nextLabel ? `; then hand off to ${nextLabel}` : ""}`;
     }).join(language === "zh" ? "；" : "; ");
     return {
       kind: "decision",
       content: language === "zh"
-        ? `${decision} 行动项：${actionSummary}。完成标准：${doneWhen}。`
+        ? `${decision} 行動項：${actionSummary}。完成標準：${doneWhen}。`
         : `${decision} Action items: ${actionSummary}. Done when: ${doneWhen}.`,
       payload: {
         proposal: preservedProposal,
@@ -3625,7 +3625,7 @@ function buildGeneratedHallReply(
   return {
     kind: "chat",
     content: language === "zh"
-      ? `${participant.displayName} 已经就位；如果需要补充这个话题的特定视角，可以继续点名我。`
+      ? `${participant.displayName} 已經就位；如果需要補充這個話題的特定視角，可以繼續點名我。`
       : `${participant.displayName} is available for targeted input on "${title}" if needed.`,
     payload: {
       taskStage: taskCard.stage,
@@ -3641,7 +3641,7 @@ function inferHallDiscussionDomain(taskCard: HallTaskCard, task: ProjectTask | u
 function buildPlannerDiscussionProposal(taskCard: HallTaskCard, language: HallResponseLanguage): string {
   const title = taskCard.title;
   if (language === "zh") {
-    return `关于“${title}”，我想先把这件事说直白：这次最想让人一眼看懂什么，第一版最小要证明什么，以及先拿哪个具体例子来证明它。先把目标、受众和第一版边界说清楚，再决定谁去做第一步。`;
+    return `關於“${title}”，我想先把這件事說直白：這次最想讓人一眼看懂什麼，第一版最小要證明什麼，以及先拿哪個具體例子來證明它。先把目標、受眾和第一版邊界說清楚，再决定谁去做第一步。`;
   }
   return `For "${title}", I want to make the goal concrete first: what the audience should understand immediately, what the smallest first proof looks like, and which example will make that obvious. We should clarify the goal, audience, and first-pass boundary before assigning the first owner.`;
 }
@@ -3649,7 +3649,7 @@ function buildPlannerDiscussionProposal(taskCard: HallTaskCard, language: HallRe
 function buildImplementerDiscussionProposal(taskCard: HallTaskCard, language: HallResponseLanguage): string {
   const title = taskCard.title;
   if (language === "zh") {
-    return `“${title}”更务实的推进方式是：先拿一个最小但能说明问题的具体例子，把第一版直接做成能被看、被比、被改的东西。先别一次铺太大，先让大家看到这件事到底值不值得继续做。`;
+    return `“${title}”更務實的推進方式是：先拿一個最小但能說明問題的具體例子，把第一版直接做成能被看、被比、被改的东西。先别一次铺太大，先讓大家看到這件事到底值不值得繼續做。`;
   }
   return `A practical way to move "${title}" forward is to pick one small but revealing example and turn it into a reviewable first pass. Start with something people can see, compare, and react to instead of trying to solve the whole thing at once.`;
 }
@@ -3657,21 +3657,21 @@ function buildImplementerDiscussionProposal(taskCard: HallTaskCard, language: Ha
 function buildReviewerDiscussionProposal(taskCard: HallTaskCard, language: HallResponseLanguage): string {
   const title = taskCard.title;
   if (language === "zh") {
-    return `我这边最在意的是：这件事现在是不是已经说到了用户真正关心的点，第一版范围是不是够小够清楚，以及做出来之后别人能不能一眼判断它有没有打到点上。`;
+    return `我這邊最在意的是：這件事現在是不是已經說到了用户真正關心的點，第一版范围是不是够小够清楚，以及做出來之後别人能不能一眼判斷它有沒有打到點上。`;
   }
   return `My review lens for "${title}" is simple: are we actually answering the user's goal, is the first pass small and concrete enough, and will people be able to judge quickly whether it works?`;
 }
 
 function buildManagerDiscussionDecision(taskCard: HallTaskCard, executorLabel: string, language: HallResponseLanguage): string {
   if (language === "zh") {
-    return `先把这一轮讨论收成一个明确目标，再把第一版最小可评审结果交给 ${executorLabel}。第一棒不要做满，先做出一个能直接说明方向的结果，再继续往下推。`;
+    return `先把這一轮討論收成一個明確目標，再把第一版最小可评審結果交給 ${executorLabel}。第一棒不要做满，先做出一個能直接說明方向的結果，再繼續往下推。`;
   }
   return `We should settle the goal of this discussion, then hand the smallest reviewable first pass to ${executorLabel}. The first owner should prove direction quickly instead of trying to finish everything at once.`;
 }
 
 function buildSuggestedDoneWhen(taskCard: HallTaskCard, language: HallResponseLanguage): string {
   if (language === "zh") {
-    return `针对“${taskCard.title}”，需要有一个别人一眼就能看懂的第一版结果、明确 owner、明确 next action，以及能继续往下推进的下一棒。`;
+    return `针對“${taskCard.title}”，需要有一個别人一眼就能看懂的第一版結果、明確 owner、明確 next action，以及能繼續往下推進的下一棒。`;
   }
   return `there is a reviewable first result for "${taskCard.title}", a clear owner, a clear next action, and the next handoff can continue without guesswork`;
 }
